@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: multitask-transformer-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.11
+      - key: MODEL_WEIGHTS_PATH
+        value: ../multitask_transformer.pth
+      - key: TOKENIZER_NAME
+        value: t5-small
+      - key: ALLOWED_ORIGINS
+        sync: false
